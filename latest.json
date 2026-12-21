@@ -1,0 +1,8 @@
+{
+  "version": "1.0.9",
+  "url": "https://github.com/DSOLT-BITS/RaceThing/releases/download/v1.0.9/race-weekend-v1.0.9.zip",
+  "repository": "https://github.com/DSOLT-BITS/RaceThing",
+  "name": "Race Weekend",
+  "changelog": "Fixed info menu button functionality, all options now clickable and wheel button works for selection. Project rebranded to DeskThing-LightsOut.",
+  "releaseDate": "2024-12-20"
+}

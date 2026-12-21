@@ -138,8 +138,6 @@ export default function App() {
           openWeekend(weekendIndex)
         } else if (view === 'roster') {
           openTeam(statsIndex)
-        } else if (view === 'news') {
-          visitNews()
         }
       } else if (event.code === 'Escape' && view !== 'main') {
         event.preventDefault()

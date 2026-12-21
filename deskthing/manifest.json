@@ -1,15 +1,15 @@
 {
   "id": "race-weekend",
   "label": "Race Weekend",
-  "version": "1.0.7",
-  "description": "Race weekend countdown, timing and winner celebrations.",
-  "author": "Race Weekend",
+  "version": "1.0.9",
+  "description": "F1 Race weekend countdown, timing and winner celebrations.",
+  "author": "DSOLT-BITS",
   "platforms": ["windows", "linux", "mac"],
   "requiredVersions": { "server": ">=0.11.0", "client": ">=0.11.2" },
   "template": "full",
   "tags": [],
   "requires": [],
-  "repository": "",
-  "homepage": "",
-  "updateUrl": ""
+  "repository": "https://github.com/DSOLT-BITS/RaceThing",
+  "homepage": "https://github.com/DSOLT-BITS/RaceThing",
+  "updateUrl": "https://raw.githubusercontent.com/DSOLT-BITS/RaceThing/main/latest.json"
 }

@@ -1,0 +1,15 @@
+{
+  "name": "DeskThing LightsOut",
+  "version": "1.0.9",
+  "description": "F1 Race Count Down Tracker for DeskThing",
+  "author": "DSOLT-BITS",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DSOLT-BITS/RaceThing.git"
+  },
+  "homepage": "https://github.com/DSOLT-BITS/RaceThing",
+  "bugs": {
+    "url": "https://github.com/DSOLT-BITS/RaceThing/issues"
+  },
+  "keywords": ["deskthing", "f1", "racing", "countdown"]
+}

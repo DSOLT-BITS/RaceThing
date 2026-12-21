@@ -1,0 +1,21 @@
+{
+  "id": "DeskThing-LightsOut",
+  "label": "DeskThing-LightsOut",
+  "version": "1.1.0",
+  "version_code": "110",
+  "description": "F1 Race weekend countdown, timing and winner celebrations.",
+  "author": "DSOLT-BITS",
+  "platforms": ["windows", "linux", "mac"],
+  "template": "full",
+  "tags": ["f1", "racing", "countdown"],
+  "requires": [],
+  "repository": "https://github.com/DSOLT-BITS/RaceThing",
+  "homepage": "https://github.com/DSOLT-BITS/RaceThing",
+  "updateUrl": "https://raw.githubusercontent.com/DSOLT-BITS/RaceThing/main/latest.json",
+  "requiredVersions": {
+    "server": ">=0.11.0",
+    "client": ">=0.11.2"
+  },
+  "compatible_server": "0.11.6",
+  "compatible_client": "0.11.2"
+}

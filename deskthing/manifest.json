@@ -1,0 +1,15 @@
+{
+  "id": "race-weekend",
+  "label": "Race Weekend",
+  "version": "1.0.7",
+  "description": "Race weekend countdown, timing and winner celebrations.",
+  "author": "Race Weekend",
+  "platforms": ["windows", "linux", "mac"],
+  "requiredVersions": { "server": ">=0.11.0", "client": ">=0.11.2" },
+  "template": "full",
+  "tags": [],
+  "requires": [],
+  "repository": "",
+  "homepage": "",
+  "updateUrl": ""
+}

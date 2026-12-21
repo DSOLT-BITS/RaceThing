@@ -1,0 +1,140 @@
+:root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; background: #101015; color: #f7f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { height: 100vh; min-height: 260px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: radial-gradient(ellipse at 85% 20%, #282129 0%, #131319 50%, #0c0c10 100%); }
+header { height: 48px; flex: 0 0 48px; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; border-bottom: 1px solid #ffffff18; }
+.app > section { flex: 1; min-height: 0; }
+.brand { display: flex; align-items: center; font-size: 11px; letter-spacing: 2px; font-weight: 400; }
+.brand b { font-weight: 800; }
+.brand-mark { display: block; width: 42px; height: 42px; margin-right: 9px; object-fit: contain; }
+.quick-nav { display: flex; align-items: center; gap: 4px; }
+.quick-nav button { padding: 8px 5px; color: #d3d0d7; white-space: nowrap; font-size: 9px; }
+.quick-nav button[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px #f43c49; }
+.header-right { display: flex; align-items: center; gap: 7px; color: #a7a5ad; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+.live-dot { height: 7px; width: 7px; border-radius: 50%; background: #77727a; }
+.live-dot.on { background: #f43642; box-shadow: 0 0 8px #f43642; }
+.error { flex: 0 0 auto; max-height: 60px; overflow-y: auto; padding: 7px 5%; color: #ffd1d1; background: #711c29; font-size: 11px; line-height: 1.4; }
+.loading { height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column; font-size: 32px; font-style: italic; font-weight: 900; }
+.loading span { margin-top: 12px; font-size: 12px; font-style: normal; font-weight: 400; color: #aaa; }
+.empty, .countdown-screen { padding: 14px 5%; position: relative; }
+.empty h1, .countdown-screen h1 { font-size: clamp(22px, 5vh, 34px); margin: 10px 0; line-height: 1.18; letter-spacing: -1px; text-transform: uppercase; font-style: italic; font-weight: 900; overflow-wrap: anywhere; }
+.countdown-screen { display: flex; flex-direction: column; overflow-y: auto; }
+.countdown-layout { display: flex; align-items: center; flex: 1 0 auto; min-height: 0; }
+.countdown-content { min-width: 0; flex: 1; }
+.countdown-track { flex: 0 0 25%; min-width: 105px; max-width: 180px; margin-left: 16px; text-align: center; }
+.track-map { display: block; width: 100%; height: auto; max-height: 170px; object-fit: contain; }
+.track-map-missing { padding: 14px 4px; color: #b7b4bd; font-size: 10px; line-height: 1.4; text-align: center; }
+.countdown-track small, .session-track small { display: block; color: #b7b4bd; font-size: 8px; line-height: 1.4; }
+.empty p { color: #a6a4ad; }
+.countdown-screen h1 em { color: #ec3441; font-style: inherit; }
+.eyebrow { color: #c5c3c9; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.eyebrow span { display: inline-block; vertical-align: middle; width: 18px; height: 3px; background: #ee3442; margin-right: 5px; }
+.location { font-size: 12px; font-weight: 700; color: #a7a5ad; text-transform: uppercase; letter-spacing: 1.2px; }
+.location span { color: #ee3442; padding: 0 5px; }
+.countdown { display: flex; flex-wrap: wrap; margin-top: 18px; }
+.countdown div { display: flex; flex-direction: column; margin-right: clamp(18px, 4vw, 36px); }
+.countdown strong { font-size: clamp(26px, 6vh, 42px); letter-spacing: -1px; line-height: 1.1; }
+.countdown small { color: #8d8a94; font-size: 9px; font-weight: bold; letter-spacing: 2px; margin-top: 6px; }
+.footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 10px; color: #aaa8b0; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.footer-note button { color: #dddbe1; padding: 6px 0; font-size: 9px; letter-spacing: 1px; }
+.session-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+.session-times > div { display: flex; min-width: 0; flex-direction: column; }
+.session-times small { color: #aaa8b0; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.session-times span { color: #f7f7f8; font-size: 12px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+.session-times small { margin-bottom: 3px; }
+.countdown-content > .session-times { margin-top: 14px; }
+.race-screen > .session-times { margin-bottom: 8px; }
+.schedule-screen { padding: 16px 5% 12px; display: flex; flex-direction: column; }
+.schedule-heading { display: flex; align-items: end; justify-content: space-between; gap: 10px; }
+.schedule-heading h1 { margin: 6px 0 0; font-style: italic; font-size: clamp(18px, 4vh, 25px); line-height: 1.2; overflow-wrap: anywhere; }
+.schedule-heading > div { min-width: 0; }
+.schedule-heading button { padding: 8px; font-size: 10px; flex-shrink: 0; }
+.schedule-help { color: #b6b3bd; font-size: 9px; font-weight: 700; line-height: 1.4; letter-spacing: 1px; }
+.schedule-list { flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid #ffffff22; }
+.stats-error { color: #ffd1d1; font-size: 11px; line-height: 1.4; padding: 5px 0; }
+.stats-row { display: flex; align-items: center; min-height: 43px; padding: 9px 12px; border-bottom: 1px solid #ffffff18; }
+.stats-row[aria-current="true"] { background: #e72c3a26; box-shadow: inset 3px 0 #f43c49; }
+.stats-position { display: flex; align-items: center; justify-content: center; flex: 0 0 28px; height: 28px; margin-right: 12px; color: #aaa8b0; font-size: 13px; }
+.stats-position[data-place="1"] { color: #17130b; background: #f0c65d; border-radius: 50%; }
+.stats-position[data-place="2"] { color: #17130b; background: #c3cbd3; border-radius: 50%; }
+.stats-position[data-place="3"] { color: #17130b; background: #d49864; border-radius: 50%; }
+.stats-row > .team-line { flex: 0 0 4px; margin-right: 12px; }
+.stats-name { flex: 1; min-width: 0; padding-right: 12px; overflow-wrap: break-word; word-break: break-word; }
+.stats-name strong { display: block; font-size: 14px; line-height: 1.3; }
+.stats-name > span, .roster-drivers span { display: block; margin-top: 4px; color: #b7b4bd; font-size: 11px; line-height: 1.4; }
+.stats-points { flex-shrink: 0; font-size: 15px; }
+.stats-points small { color: #b7b4bd; font-size: 9px; }
+.roster-row { width: 100%; color: #f7f7f8; text-align: left; }
+.profile-content { padding: 2px 0 12px; }
+.profile-block { padding: 8px 12px 10px; border-bottom: 1px solid #ffffff22; }
+.profile-block h2 { margin: 10px 0; color: #f2c268; font-size: 11px; letter-spacing: 1px; }
+.profile-block h3 { margin: 12px 0 6px; font-size: 14px; line-height: 1.4; overflow-wrap: break-word; }
+.profile-block p { margin: 5px 0; color: #dddbe1; font-size: 12px; line-height: 1.5; overflow-wrap: break-word; }
+.profile-block b { color: #fff; }
+.profile-driver + .profile-driver { margin-top: 12px; padding-top: 2px; border-top: 1px solid #ffffff18; }
+.profile-credit { padding: 10px 12px; color: #b7b4bd; font-size: 9px; line-height: 1.5; }
+.news-content { overflow-y: auto; padding: 12px 0; color: #dddbe1; font-size: 13px; line-height: 1.5; }
+.news-content p { margin: 0 0 12px; }
+.news-open { display: block; margin: 14px 0; padding: 12px 14px; color: #fff; background: #b82735; font-size: 12px; border-radius: 3px; }
+.news-content small { display: block; color: #b7b4bd; font-size: 9px; }
+.weekend-row, .schedule-row { display: flex; align-items: center; width: 100%; padding: 10px 12px; color: white; text-align: left; border-bottom: 1px solid #ffffff18; }
+.weekend-row[aria-current="true"], .schedule-row[aria-current="true"] { background: #e72c3a26; box-shadow: inset 3px 0 #f43c49; }
+.weekend-row > .track-map, .weekend-row > .track-map-missing { width: 54px; height: 48px; margin-right: 14px; flex-shrink: 0; }
+.weekend-row > .track-map-missing { font-size: 7px; padding: 8px 0; }
+.schedule-event { min-width: 0; flex: 1; display: flex; flex-direction: column; padding-right: 12px; }
+.schedule-event strong { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.schedule-event > span { color: #b7b4bd; margin-top: 4px; font-size: 11px; line-height: 1.3; }
+.weekend-date { flex: 0 1 30%; padding: 0 10px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.map-credit { padding-top: 5px; color: #b7b4bd; font-size: 8px; letter-spacing: .5px; }
+.sessions-layout { display: flex; flex: 1; min-height: 0; }
+.sessions-layout > .schedule-list { flex: 1; }
+.session-track { flex: 0 0 20%; min-width: 95px; max-width: 150px; margin-left: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.session-track > span { margin: 8px 0; color: #d3d0d7; font-size: 10px; line-height: 1.4; }
+.schedule-row .schedule-event { flex: 0 0 25%; }
+.schedule-row .session-times { flex: 1; gap: 8px; }
+.race-screen { padding: 16px 5% 10px; display: flex; flex-direction: column; }
+.race-title { display: flex; justify-content: space-between; align-items: end; }
+.race-title h1 { margin: 5px 0 4px; font-style: italic; font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; }
+.lap { display: flex; gap: 7px; align-items: baseline; }
+.lap small { color: #a5a3ab; font-weight: bold; font-size: 10px; letter-spacing: 1px; }
+.lap strong { font-size: 24px; }
+.race-status { color: #d3b258; font-size: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: 6px 0 9px; text-transform: uppercase; }
+.table-head { border-top: 1px solid #ffffff22; border-bottom: 1px solid #ffffff22; display: flex; justify-content: space-between; color: #aaa8b0; font-size: 9px; font-weight: bold; letter-spacing: 1px; padding: 6px 0; }
+.standings { overflow-y: auto; flex: 1; min-height: 0; }
+.standing { min-height: 31px; border-bottom: 1px solid #ffffff12; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.position { color: #8f8c95; font-size: 12px; width: 20px; }
+.team-line { width: 3px; height: 19px; border-radius: 2px; }
+.team-name { color: #85828b; font-size: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gap { margin-left: auto; font-size: 11px; font-weight: bold; color: #bbb8c0; }
+.no-data { padding: 18px 0; color: #999; font-size: 12px; }
+.race-footer { padding-top: 8px; color: #99969f; font-size: 9px; font-weight: bold; letter-spacing: .5px; display: flex; justify-content: space-between; }
+button { cursor: pointer; border: 0; background: none; color: #f34a56; font-weight: 800; font-size: 9px; }
+.celebration { position: absolute; inset: 0; width: 100%; height: 100%; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; text-align: center; background: linear-gradient(#0009, #0009), radial-gradient(ellipse at center, var(--winner-color), #101015 80%); animation: reveal .6s ease-out; }
+.win-label { font-size: 11px; letter-spacing: 3px; font-weight: bold; }
+.win-number { margin-top: 8px; font-size: 17px; font-weight: 900; }
+.celebration h2 { font-size: clamp(30px, 10vh, 72px); text-transform: uppercase; font-style: italic; letter-spacing: -2px; margin: 4px 5%; line-height: 1; z-index: 1; }
+.celebration p { letter-spacing: 3px; text-transform: uppercase; font-size: 12px; font-weight: bold; }
+.celebration .dismiss { position: absolute; bottom: 12px; color: white; font-size: 10px; letter-spacing: 1px; padding: 8px; }
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti i { position: absolute; top: -20px; width: 7px; height: 14px; background: white; animation: fall 3.5s linear infinite; }
+.confetti i:nth-child(3n) { background: var(--winner-color); }
+.confetti i:nth-child(3n + 1) { background: #f5cd64; }
+@keyframes fall { to { transform: translateY(110vh) rotate(620deg); } }
+@keyframes reveal { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+button:focus-visible, .standings:focus-visible, .schedule-list:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .celebration, .confetti i { animation: none; } }
+@media (max-height: 360px) {
+  .countdown-screen { padding: 8px 4%; }
+  .countdown-screen h1 { margin: 6px 0; font-size: 20px; }
+  .countdown-content > .session-times { margin-top: 8px; }
+  .session-times span { font-size: 11px; }
+  .countdown { margin-top: 8px; }
+  .countdown strong { font-size: 24px; }
+  .footer-note { margin-top: 4px; }
+  .schedule-screen { padding-top: 8px; }
+  .schedule-help { margin: 6px 0; }
+}
+@media (max-width: 600px) {
+  .brand > span, .header-right { display: none; }
+  .quick-nav button { font-size: 8px; }
+}

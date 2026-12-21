@@ -1,0 +1,7 @@
+Circuit diagrams by Jules ROY, copyright 2024-2026 ROY Jules.
+Source: https://github.com/f1db/f1-circuits-svg/tree/c1bcd6fcb1b6fdb662136daa6bc19f3a2f870f65
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The original SVG diagrams are unmodified. Their local filenames were changed
+to match OpenF1 circuit IDs. The full license is in circuit-maps-CC-BY-4.0.txt.

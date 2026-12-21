@@ -1,0 +1,7 @@
+Historical data: F1DB v2026.23.0, by the F1DB contributors.
+Source: https://github.com/f1db/f1db/releases/tag/v2026.23.0
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The data was filtered and summarized for this app. The full CC BY 4.0
+license text is included in circuit-maps-CC-BY-4.0.txt.

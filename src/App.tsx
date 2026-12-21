@@ -226,16 +226,7 @@ export default function App() {
       <div className="header-right"><span className={`live-dot ${data.mode === 'live' ? 'on' : ''}`} />{data.mode === 'live' ? 'LIVE SESSION' : data.mode === 'finished' ? 'CLASSIFICATION' : 'RACE CALENDAR'}</div>
     </header>
     {data.error && <div className="error" role="alert">{data.error}</div>}
-    {view === 'news' ? <section className="schedule-screen">
-      <div className="schedule-heading"><div><div className="eyebrow"><span /> EXTERNAL WEBSITE</div><h1>OFFICIAL NEWS</h1></div><button onClick={goBack}>← BACK</button></div>
-      <div className="news-content">
-        <p>Opening the official F1 website will leave DeskThing. You may need to restart the device to return.</p>
-        <p>The website requires an internet connection and may not work on this device.</p>
-        <button className="news-open" onClick={visitNews}>OPEN F1.COM ↗</button>
-        <small>PRESS WHEEL TO OPEN · BACK TO CANCEL</small>
-        {newsError && <p className="stats-error" role="alert">Could not open: {newsError}</p>}
-      </div>
-    </section> : view === 'team-detail' ? <section className="schedule-screen">
+    {view === 'team-detail' ? <section className="schedule-screen">
       <div className="schedule-heading"><div><div className="eyebrow"><span /> TEAM PROFILE</div><h1>{rosterTeam?.name || 'TEAM UNAVAILABLE'}</h1></div><button onClick={goBack}>← TEAMS</button></div>
       <p className="schedule-help">TURN TO SCROLL · BACK TO TEAMS</p>
       <div className="schedule-list profile-content" ref={listRef} role="region" aria-label="Team and driver profile" tabIndex={0}>

@@ -1,6 +1,6 @@
 {
-  "id": "race-weekend",
-  "label": "Race Weekend",
+  "id": "DeskThing-LightsOut",
+  "label": "DeskThing-LightsOut",
   "version": "1.1.0",
   "version_code": "110",
   "description": "F1 Race weekend countdown, timing and winner celebrations.",

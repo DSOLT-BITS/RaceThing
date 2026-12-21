@@ -38,7 +38,6 @@ export default function App() {
   const [meetingKey, setMeetingKey] = useState<number | null>(null)
   const [statsIndex, setStatsIndex] = useState(0)
   const [selectedTeam, setSelectedTeam] = useState<string | null>(null)
-  const [newsError, setNewsError] = useState<string | null>(null)
   const celebrated = useRef<number | null>(null)
   const clockAnchor = useRef<{ serverTime: number; receivedAt: number } | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -67,16 +66,11 @@ export default function App() {
   }
   const openNews = () => {
     document.body.focus()
-    setNewsError(null)
     setView('news')
-  }
-  const visitNews = () => {
-    try {
-      if (!window.top) throw new Error('The device browser did not provide a top-level window.')
-      window.top.location.href = 'https://www.formula1.com/en/latest'
-    } catch (error) {
-      setNewsError(error instanceof Error ? error.message : 'The device browser could not open the website.')
-    }
+    setTimeout(() => {
+      const iframe = document.querySelector('iframe[src*="formula1"]')
+      if (iframe) (iframe as HTMLIFrameElement).focus()
+    }, 100)
   }
   const openWeekends = () => {
     document.body.focus()
@@ -220,15 +214,9 @@ export default function App() {
       <div className="header-right"><span className={`live-dot ${data.mode === 'live' ? 'on' : ''}`} />{data.mode === 'live' ? 'LIVE SESSION' : data.mode === 'finished' ? 'CLASSIFICATION' : 'RACE CALENDAR'}</div>
     </header>
     {data.error && <div className="error" role="alert">{data.error}</div>}
-    {view === 'news' ? <section className="schedule-screen">
-      <div className="schedule-heading"><div><div className="eyebrow"><span /> EXTERNAL WEBSITE</div><h1>OFFICIAL NEWS</h1></div><button onClick={goBack}>← BACK</button></div>
-      <div className="news-content">
-        <p>Opening the official site leaves DeskThing and may require restarting the device to return. The site may use cookies and tracking.</p>
-        <p>The website requires an internet connection and may not work on this device.</p>
-        <button className="news-open" onClick={visitNews}>OPEN OFFICIAL NEWS ↗</button>
-        <small>PRESS WHEEL TO OPEN · BACK TO CANCEL</small>
-        {newsError && <p className="stats-error" role="alert">Could not open the website: {newsError}</p>}
-      </div>
+    {view === 'news' ? <section className="schedule-screen news-view">
+      <div className="schedule-heading"><div><div className="eyebrow"><span /> OFFICIAL</div><h1>F1 NEWS</h1></div><button onClick={goBack}>← BACK</button></div>
+      <iframe src="https://www.formula1.com/en/latest" className="news-iframe" title="Formula 1 Latest News" />
     </section> : view === 'team-detail' ? <section className="schedule-screen">
       <div className="schedule-heading"><div><div className="eyebrow"><span /> TEAM PROFILE</div><h1>{rosterTeam?.name || 'TEAM UNAVAILABLE'}</h1></div><button onClick={goBack}>← TEAMS</button></div>
       <p className="schedule-help">TURN TO SCROLL · BACK TO TEAMS</p>

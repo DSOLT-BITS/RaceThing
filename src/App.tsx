@@ -32,13 +32,13 @@ export default function App() {
   const [data, setData] = useState<Dashboard | null>(null)
   const [now, setNow] = useState(Date.now())
   const [celebrate, setCelebrate] = useState(false)
-  const [view, setView] = useState<'main' | 'weekends' | 'sessions' | 'drivers' | 'teams' | 'roster' | 'team-detail' | 'news'>('main')
+  const [view, setView] = useState<'main' | 'weekends' | 'sessions' | 'drivers' | 'teams' | 'roster' | 'team-detail' | 'info-menu' | 'track-info' | 'live-updates' | 'weather' | 'session-results' | 'calendar'>('main')
   const [weekendIndex, setWeekendIndex] = useState(0)
   const [sessionIndex, setSessionIndex] = useState(0)
   const [meetingKey, setMeetingKey] = useState<number | null>(null)
   const [statsIndex, setStatsIndex] = useState(0)
+  const [infoMenuIndex, setInfoMenuIndex] = useState(0)
   const [selectedTeam, setSelectedTeam] = useState<string | null>(null)
-  const [newsError, setNewsError] = useState<string | null>(null)
   const celebrated = useRef<number | null>(null)
   const clockAnchor = useRef<{ serverTime: number; receivedAt: number } | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -65,17 +65,18 @@ export default function App() {
     setSelectedTeam(team.name)
     setView('team-detail')
   }
-  const openNews = () => {
+
+  const infoMenuOptions = ['track-info', 'live-updates', 'weather', 'session-results', 'calendar'] as const
+
+  const openInfoMenu = () => {
     document.body.focus()
-    setView('news')
+    setInfoMenuIndex(0)
+    setView('info-menu')
   }
-  const visitNews = () => {
-    try {
-      if (!window.top) throw new Error('The device browser did not provide a top-level window.')
-      window.top.location.href = 'https://www.formula1.com/en/latest'
-    } catch (error) {
-      setNewsError(error instanceof Error ? error.message : 'The device browser could not open the website.')
-    }
+
+  const selectInfoOption = () => {
+    document.body.focus()
+    setView(infoMenuOptions[infoMenuIndex] as any)
   }
   const openWeekends = () => {
     document.body.focus()
@@ -93,7 +94,12 @@ export default function App() {
   }
   const goBack = () => {
     document.body.focus()
-    setView(current => current === 'sessions' ? 'weekends' : current === 'team-detail' ? 'roster' : 'main')
+    setView(current => 
+      current === 'sessions' ? 'weekends' : 
+      current === 'team-detail' ? 'roster' : 
+      infoMenuOptions.includes(current as any) ? 'info-menu' :
+      'main'
+    )
   }
 
   useEffect(() => {
@@ -123,13 +129,14 @@ export default function App() {
       if (view === 'weekends') setWeekendIndex(update)
       if (view === 'sessions') setSessionIndex(update)
       if (view === 'drivers' || view === 'teams' || view === 'roster') setStatsIndex(update)
+      if (view === 'info-menu') setInfoMenuIndex(update(infoMenuIndex))
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat) return
       if (event.code === 'Digit1' || event.code === 'Digit2' || event.code === 'Digit3' || event.code === 'Digit4') {
         event.preventDefault()
         if (!celebrate) {
-          if (event.code === 'Digit4') openNews()
+          if (event.code === 'Digit4') openInfoMenu()
           else openStats(event.code === 'Digit1' ? 'drivers' : event.code === 'Digit2' ? 'teams' : 'roster')
         }
         return
@@ -143,8 +150,8 @@ export default function App() {
           openWeekend(weekendIndex)
         } else if (view === 'roster') {
           openTeam(statsIndex)
-        } else if (view === 'news') {
-          visitNews()
+        } else if (view === 'info-menu') {
+          selectInfoOption()
         }
       } else if (event.code === 'Escape' && view !== 'main') {
         event.preventDefault()
@@ -214,7 +221,7 @@ export default function App() {
         <button onClick={() => openStats('drivers')} aria-label="Driver championship standings" aria-current={view === 'drivers' ? 'page' : undefined}>1 DRIVERS</button>
         <button onClick={() => openStats('teams')} aria-label="Team championship standings" aria-current={view === 'teams' ? 'page' : undefined}>2 STANDINGS</button>
         <button onClick={() => openStats('roster')} aria-label="Team roster" aria-current={view === 'roster' || view === 'team-detail' ? 'page' : undefined}>3 TEAMS</button>
-        <button onClick={openNews} aria-label="Official news" aria-current={view === 'news' ? 'page' : undefined}>4 NEWS</button>
+        <button onClick={openInfoMenu} aria-label="Info menu" aria-current={view === 'info-menu' || infoMenuOptions.includes(view as any) ? 'page' : undefined}>4 INFO</button>
       </nav>
       <div className="header-right"><span className={`live-dot ${data.mode === 'live' ? 'on' : ''}`} />{data.mode === 'live' ? 'LIVE SESSION' : data.mode === 'finished' ? 'CLASSIFICATION' : 'RACE CALENDAR'}</div>
     </header>

@@ -263,7 +263,7 @@ export default function App() {
           className="schedule-row"
           key={option}
           aria-current={index === infoMenuIndex ? 'true' : undefined}
-          onClick={selectInfoOption}
+          onClick={() => { setInfoMenuIndex(index); selectInfoOption(); }}
         >
           <div className="schedule-event"><strong>{option.toUpperCase().replace(/-/g, ' ')}</strong></div>
         </button>)}

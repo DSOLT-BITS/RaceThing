@@ -77,8 +77,6 @@ header { height: 48px; flex: 0 0 48px; display: flex; justify-content: space-bet
 .news-content p { margin: 0 0 12px; }
 .news-open { display: block; margin: 14px 0; padding: 12px 14px; color: #fff; background: #b82735; font-size: 12px; border-radius: 3px; }
 .news-content small { display: block; color: #b7b4bd; font-size: 9px; }
-.news-view { padding: 0; }
-.news-iframe { flex: 1; border: none; width: 100%; }
 .weekend-row, .schedule-row { display: flex; align-items: center; width: 100%; padding: 10px 12px; color: white; text-align: left; border-bottom: 1px solid #ffffff18; }
 .weekend-row[aria-current="true"], .schedule-row[aria-current="true"] { background: #e72c3a26; box-shadow: inset 3px 0 #f43c49; }
 .weekend-row > .track-map, .weekend-row > .track-map-missing { width: 54px; height: 48px; margin-right: 14px; flex-shrink: 0; }

@@ -32,7 +32,7 @@ export default function App() {
   const [data, setData] = useState<Dashboard | null>(null)
   const [now, setNow] = useState(Date.now())
   const [celebrate, setCelebrate] = useState(false)
-  const [view, setView] = useState<'main' | 'weekends' | 'sessions' | 'drivers' | 'teams' | 'roster' | 'team-detail' | 'info-menu' | 'track-info' | 'live-updates' | 'weather' | 'session-results' | 'calendar'>('main')
+  const [view, setView] = useState<'main' | 'weekends' | 'sessions' | 'drivers' | 'teams' | 'roster' | 'team-detail' | 'info-menu' | 'track-info' | 'live-updates' | 'weather'>('main')
   const [weekendIndex, setWeekendIndex] = useState(0)
   const [sessionIndex, setSessionIndex] = useState(0)
   const [meetingKey, setMeetingKey] = useState<number | null>(null)
@@ -66,7 +66,7 @@ export default function App() {
     setView('team-detail')
   }
 
-  const infoMenuOptions = ['track-info', 'live-updates', 'weather', 'session-results', 'calendar'] as const
+  const infoMenuOptions = ['track-info', 'live-updates', 'weather'] as const
 
   const openInfoMenu = () => {
     document.body.focus()
@@ -274,6 +274,60 @@ export default function App() {
         >
           <div className="schedule-event"><strong>{option.toUpperCase().replace(/-/g, ' ')}</strong></div>
         </button>)}
+      </div>
+    </section> : view === 'track-info' ? <section className="schedule-screen">
+      <div className="schedule-heading"><div><div className="eyebrow"><span /> TRACK INFORMATION</div><h1>{activeWeekend?.name || 'TRACK UNAVAILABLE'}</h1></div><button onClick={goBack}>← BACK</button></div>
+      <p className="schedule-help">TURN TO SCROLL · BACK TO INFO MENU</p>
+      <div className="schedule-list profile-content" ref={listRef} role="region" aria-label="Track information" tabIndex={0}>
+        {activeWeekend ? <>
+          <div className="profile-block"><h2>CIRCUIT</h2>
+            <p><b>Location:</b> {activeWeekend.location}</p>
+            <p><b>Lap distance:</b> Data unavailable</p>
+            <p><b>Number of laps:</b> Data unavailable</p>
+          </div>
+          <div className="profile-block"><h2>RECORDS</h2>
+            <p><b>Fastest lap:</b> Data unavailable</p>
+            <p><b>Fastest race lap:</b> Data unavailable</p>
+            <p><b>Pit stop record:</b> Data unavailable</p>
+          </div>
+          <div className="profile-block"><h2>HISTORY</h2>
+            <p>Circuit history data unavailable in this snapshot.</p>
+          </div>
+        </> : <div className="no-data">Track information unavailable.</div>}
+      </div>
+    </section> : view === 'live-updates' ? <section className="schedule-screen">
+      <div className="schedule-heading"><div><div className="eyebrow"><span /> LIVE UPDATES</div><h1>{data.mode === 'live' ? 'SESSION IN PROGRESS' : 'NO ACTIVE SESSION'}</h1></div><button onClick={goBack}>← BACK</button></div>
+      <p className="schedule-help">PRESS WHEEL TO RETURN</p>
+      <div className="schedule-list profile-content" ref={listRef} role="region" aria-label="Live updates" tabIndex={0}>
+        {data.mode === 'live' ? <>
+          <div className="profile-block"><h2>{session?.session_name || 'SESSION'}</h2>
+            <p><b>Status:</b> {data.status || 'Unknown'}</p>
+            <p><b>Lap:</b> {data.lap ?? '—'}</p>
+            {data.weather && <p><b>Weather:</b> {data.weather.rainfall ? 'RAIN' : 'DRY'} · Air {data.weather.air_temperature}°C</p>}
+          </div>
+        </> : <>
+          <div className="profile-block"><h2>NO ACTIVE SESSION</h2>
+            <p>Live updates are only available during active race sessions.</p>
+            {activeWeekend && <p><b>Next session:</b> {activeWeekend.name}</p>}
+          </div>
+        </>}
+      </div>
+    </section> : view === 'weather' ? <section className="schedule-screen">
+      <div className="schedule-heading"><div><div className="eyebrow"><span /> WEATHER</div><h1>{activeWeekend?.location || 'WEATHER UNAVAILABLE'}</h1></div><button onClick={goBack}>← BACK</button></div>
+      <p className="schedule-help">TURN TO SCROLL · BACK TO INFO MENU</p>
+      <div className="schedule-list profile-content" ref={listRef} role="region" aria-label="Weather information" tabIndex={0}>
+        {data.weather ? <>
+          <div className="profile-block"><h2>CURRENT CONDITIONS</h2>
+            <p><b>Air temperature:</b> {data.weather.air_temperature}°C</p>
+            <p><b>Track temperature:</b> {data.weather.track_temperature}°C</p>
+            <p><b>Conditions:</b> {data.weather.rainfall ? 'RAIN' : 'DRY'}</p>
+          </div>
+        </> : <>
+          <div className="profile-block"><h2>WEATHER DATA UNAVAILABLE</h2>
+            <p>Weather information is only available during active sessions.</p>
+            {activeWeekend && <p><b>Location:</b> {activeWeekend.location}</p>}
+          </div>
+        </>}
       </div>
     </section> : view === 'drivers' || view === 'teams' || view === 'roster' ? <section className="schedule-screen">
       <div className="schedule-heading">

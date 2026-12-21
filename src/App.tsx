@@ -255,6 +255,19 @@ export default function App() {
           <div className="profile-credit">HISTORICAL DATA: F1DB v2026.23.0 · CC BY 4.0 · BASES AS OF 2026</div>
         </> : <div className="no-data">This team is no longer in the latest session roster.</div>}
       </div>
+    </section> : view === 'info-menu' ? <section className="schedule-screen">
+      <div className="schedule-heading"><div><div className="eyebrow"><span /> INFORMATION</div><h1>SELECT OPTION</h1></div><button onClick={goBack}>← BACK</button></div>
+      <p className="schedule-help">TURN TO BROWSE · PRESS WHEEL TO SELECT · BACK TO RETURN</p>
+      <div className="schedule-list" ref={listRef} role="region" aria-label="Info menu options" tabIndex={0}>
+        {infoMenuOptions.map((option, index) => <button
+          className="schedule-row"
+          key={option}
+          aria-current={index === infoMenuIndex ? 'true' : undefined}
+          onClick={selectInfoOption}
+        >
+          <div className="schedule-event"><strong>{option.toUpperCase().replace(/-/g, ' ')}</strong></div>
+        </button>)}
+      </div>
     </section> : view === 'drivers' || view === 'teams' || view === 'roster' ? <section className="schedule-screen">
       <div className="schedule-heading">
         <div><div className="eyebrow"><span /> {view === 'roster' ? 'TEAM ROSTER' : 'CHAMPIONSHIP'}</div>

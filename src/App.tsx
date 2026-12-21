@@ -125,11 +125,18 @@ export default function App() {
     const overrides = view !== 'main' ? ['Enter', 'Escape', 'wheel', 'ArrowUp', 'ArrowDown', 'Digit1', 'Digit2', 'Digit3', 'Digit4'] : ['Enter', 'Digit1', 'Digit2', 'Digit3', 'Digit4']
     deskthing.overrideKeys(overrides)
     const moveSelection = (delta: number) => {
-      const update = (index: number) => Math.max(0, Math.min(Math.max(0, listLength - 1), index + delta))
-      if (view === 'weekends') setWeekendIndex(update)
-      if (view === 'sessions') setSessionIndex(update)
-      if (view === 'drivers' || view === 'teams' || view === 'roster') setStatsIndex(update)
-      if (view === 'info-menu') setInfoMenuIndex(update(infoMenuIndex))
+      if (view === 'weekends') {
+        const update = (index: number) => Math.max(0, Math.min(Math.max(0, listLength - 1), index + delta))
+        setWeekendIndex(update)
+      } else if (view === 'sessions') {
+        const update = (index: number) => Math.max(0, Math.min(Math.max(0, listLength - 1), index + delta))
+        setSessionIndex(update)
+      } else if (view === 'drivers' || view === 'teams' || view === 'roster') {
+        const update = (index: number) => Math.max(0, Math.min(Math.max(0, listLength - 1), index + delta))
+        setStatsIndex(update)
+      } else if (view === 'info-menu') {
+        setInfoMenuIndex(index => Math.max(0, Math.min(infoMenuOptions.length - 1, index + delta)))
+      }
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat) return
